@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMS | نظام إدارة المخزون الذكي</title>
+    
+    <!-- تحسينات SEO -->
+    <meta name="description" content="نظام متكامل لإدارة المخزون والمبيعات">
+    <meta name="keywords" content="مخزون, مبيعات, منتجات, جرد, فواتير">
+    <meta name="author" content="SIMS">
+    
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ملف التنسيقات الخاص بنا -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- صفحة تسجيل الدخول -->
+<div id="loginPage" class="page active-page">
+    <div class="container">
+        <div class="login-container">
+            <div class="text-center mb-4">
+                <i class="fas fa-boxes fa-3x" style="color: #667eea;"></i>
+                <h2 class="mt-3">SIMS</h2>
+                <p class="text-muted">نظام إدارة المخزون الذكي</p>
+            </div>
+            
+            <!-- نموذج تسجيل الدخول -->
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-user"></i> اسم المستخدم</label>
+                    <input type="text" class="form-control" id="username" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">تسجيل الدخول</button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-3">
+                <a href="#" onclick="showRegister()">تسجيل جديد</a> | 
+                <a href="#" onclick="showForgotPassword()">نسيت كلمة السر</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- صفحة التسجيل -->
+<div id="registerPage" class="page">
+    <div class="container">
+        <div class="login-container">
+            <div class="text-center mb-4">
+                <h3>تسجيل حساب جديد</h3>
+            </div>
+            
+            <form id="registerForm">
+                <div class="mb-3">
+                    <label class="form-label">الاسم</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">رقم الهاتف</label>
+                    <input type="tel" class="form-control" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-control" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">اختيار القطاع</label>
+                    <select class="form-control" id="sectorSelect" required>
+                        <option value="">اختر القطاع</option>
+                        <option value="صناعي">صناعي</option>
+                        <option value="تجاري">تجاري</option>
+                        <option value="ملابس">ملابس</option>
+                        <option value="الكترونيات">الكترونيات</option>
+                        <option value="أغذية">أغذية</option>
+                        <option value="مشروبات">مشروبات</option>
+                        <option value="أثاث">أثاث</option>
+                        <option value="مستحضرات تجميل">مستحضرات تجميل</option>
+                        <option value="أدوات منزلية">أدوات منزلية</option>
+                        <option value="قرطاسية">قرطاسية</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">اختيار الفرع</label>
+                    <select class="form-control" id="branchSelect" required>
+                        <option value="">اختر الفرع</option>
+                        <option value="فرع 1">فرع 1 - الرياض</option>
+                        <option value="فرع 2">فرع 2 - جدة</option>
+                        <option value="فرع 3">فرع 3 - الدمام</option>
+                        <option value="فرع 4">فرع 4 - مكة</option>
+                        <option value="فرع 5">فرع 5 - المدينة</option>
+                        <option value="فرع 6">فرع 6 - القصيم</option>
+                        <option value="فرع 7">فرع 7 - تبوك</option>
+                        <option value="فرع 8">فرع 8 - أبها</option>
+                    </select>
+                </div>
+                
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">تسجيل</button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-3">
+                <a href="#" onclick="showLogin()">العودة لتسجيل الدخول</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- الصفحة الرئيسية للتطبيق -->
+<div id="appPage" class="page">
+    <!-- القائمة الجانبية -->
+    <div class="sidebar">
+        <div class="text-center py-4">
+            <i class="fas fa-boxes fa-2x" style="color: #667eea;"></i>
+            <h5 class="mt-2">SIMS</h5>
+            <p class="text-muted small">نظام إدارة المخزون</p>
+        </div>
+        
+        <div class="menu-items">
+            <div class="menu-item active" onclick="showPage('dashboard')">
+                <i class="fas fa-tachometer-alt"></i> لوحة المعلومات
+            </div>
+            <div class="menu-item" onclick="showPage('addProduct')">
+                <i class="fas fa-plus-circle"></i> إضافة منتج
+            </div>
+            <div class="menu-item" onclick="showPage('sellProduct')">
+                <i class="fas fa-shopping-cart"></i> بيع منتجات
+            </div>
+            <div class="menu-item" onclick="showPage('forecast')">
+                <i class="fas fa-chart-line"></i> التنبؤ بالمشتريات
+            </div>
+            <div class="menu-item" onclick="showPage('economicOrder')">
+                <i class="fas fa-calculator"></i> الكمية الاقتصادية للشراء
+            </div>
+            <div class="menu-item" onclick="showPage('inventory')">
+                <i class="fas fa-clipboard-list"></i> جرد حساب
+            </div>
+            <div class="menu-item" onclick="showPage('transactions')">
+                <i class="fas fa-history"></i> تسجيل المعاملات
+            </div>
+            <div class="menu-item" onclick="showPage('debts')">
+                <i class="fas fa-money-bill-wave"></i> الديون أو باقي الحساب
+            </div>
+            <div class="menu-item" onclick="showPage('invoices')">
+                <i class="fas fa-file-invoice"></i> الفواتير
+            </div>
+            <div class="menu-item" onclick="showPage('settings')">
+                <i class="fas fa-cog"></i> الضبط
+            </div>
+        </div>
+        
+        <div class="text-center py-3 mt-4">
+            <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+            </button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+        <!-- لوحة المعلومات -->
+        <div id="dashboard" class="content-page">
+            <h4 class="mb-4"><i class="fas fa-tachometer-alt"></i> لوحة المعلومات</h4>
+            
+            <!-- إحصائيات سريعة -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <div class="card-body">
+                            <h6>إجمالي المنتجات</h6>
+                            <h3 id="totalProducts">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <div class="card-body">
+                            <h6>منتجات منخفضة</h6>
+                            <h3 id="lowStockProducts">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <div class="card-body">
+                            <h6>مبيعات اليوم</h6>
+                            <h3 id="todaySales">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <div class="card-body">
+                            <h6>إجمالي الديون</h6>
+                            <h3 id="totalDebts">0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-table"></i> المنتجات
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>اسم المنتج</th>
+                                    <th>تاريخ الإنتاج</th>
+                                    <th>تاريخ الانتهاء</th>
+                                    <th>حالة المخزون</th>
+                                    <th>الكمية الاقتصادية</th>
+                                    <th>الحد الأدنى</th>
+                                    <th>ROP</th>
+                                    <th>سعر الشراء</th>
+                                    <th>سعر البيع</th>
+                                    <th>الكمية المتوفرة</th>
+                                    <th>عدد المبيعات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <!-- سيتم تعبئتها بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- إضافة منتج -->
+        <div id="addProduct" class="content-page" style="display:none;">
+            <h4 class="mb-4"><i class="fas fa-plus-circle"></i> إضافة منتج جديد</h4>
+            
+            <div class="card">
+                <div class="card-body">
+                    <form id="addProductForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">اسم المنتج</label>
+                                <input type="text" class="form-control" id="productName" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الكمية</label>
+                                <input type="number" class="form-control" id="productQuantity" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">تاريخ الإنتاج</label>
+                                <input type="date" class="form-control" id="productionDate" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">تاريخ الانتهاء</label>
+                                <input type="date" class="form-control" id="expiryDate" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">سعر الشراء</label>
+                                <input type="number" class="form-control" id="purchasePrice" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">سعر البيع</label>
+                                <input type="number" class="form-control" id="sellingPrice" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الحد الأدنى للكمية</label>
+                                <input type="number" class="form-control" id="minQuantity" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الحد المسموح به</label>
+                                <input type="number" class="form-control" id="maxQuantity" required>
+                            </div>
+                            
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">الباركود</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="barcode" readonly>
+                                    <button type="button" class="btn btn-primary" onclick="generateBarcode()">
+                                        <i class="fas fa-barcode"></i> توليد باركود
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">صورة المنتج (اختياري)</label>
+                                <input type="file" class="form-control" id="productImage" accept="image/*">
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">حفظ المنتج</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- باقي الصفحات (نفس الكود السابق مع إضافة id's لكل صفحة) -->
+        <!-- بيع منتجات -->
+        <div id="sellProduct" class="content-page" style="display:none;">
+            <h4 class="mb-4"><i class="fas fa-shopping-cart"></i> بيع منتجات</h4>
+            <div class="card">
+                <div class="card-body">
+                    <form id="sellForm">
+                        <div class="mb-3">
+                            <label class="form-label">اختر المنتج</label>
+                            <select class="form-control" id="productSelect" onchange="loadProductDetails()">
+                                <option value="">اختر منتج...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">الكمية المراد بيعها</label>
+                            <input type="number" class="form-control" id="sellQuantity" onchange="calculateRemaining()">
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">السعر</label>
+                                <input type="number" class="form-control" id="sellPrice" readonly>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">المتبقي</label>
+                                <input type="number" class="form-control" id="remainingQuantity" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">إتمام البيع</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- التنبؤ بالمشتريات -->
+        <div id="forecast" class="content-page" style="display:none;">
+            <h4 class="mb-4"><i class="fas fa-chart-line"></i> التنبؤ بالمشتريات</h4>
+            <div class="card">
+                <div class="card-header">المنتجات التي يجب شراؤها أولاً</div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>المنتج</th>
+                                    <th>الحالة</th>
+                                    <th>الكمية المتبقية</th>
+                                    <th>الأيام المتبقية</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="forecastTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- رسائل التنبيه -->
+<div id="notificationArea" style="position: fixed; top: 20px; left: 20px; z-index: 9999;"></div>
+
+<!-- ملفات JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
